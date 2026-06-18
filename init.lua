@@ -38,7 +38,6 @@ require("lazy").setup({
 }, lazy_config)
 
 require "vim_options"
-
 require("autocmd")
 vim.schedule(function()
 	require "mappings"

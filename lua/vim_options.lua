@@ -1,4 +1,4 @@
-vim.lsp.set_log_level("error")
+vim.lsp.set_log_level("debug")
 vim.opt.number = true
 vim.opt.relativenumber = false
 vim.loader.enable()
@@ -8,16 +8,9 @@ vim.o.laststatus = 3;
 vim.o.winborder = 'single'
 vim.opt.cursorline = true
 
+vim.opt.fillchars:append({ eob = "~", fold= " ",foldopen= "",foldsep= " ",foldclose= "" })
 vim.g.ai_cmp = false
 vim.diagnostic.config({ virtual_text = true })
-
--- neovide
-vim.g.neovide_cursor_animation_length = 0
-vim.g.neovide_scroll_animation_length = 0
-vim.g.neovide_opacity = 1
-vim.g.neovide_normal_opacity = 1
-vim.g.neovide_window_blurred = false
-
 vim.o.clipboard = 'unnamedplus'
 
 vim.o.cmdheight = 0
