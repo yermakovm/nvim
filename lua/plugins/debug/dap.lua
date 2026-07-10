@@ -1,5 +1,6 @@
 -- debugger
 --
+local profile = require("config.profile")
 local function rebuild_project(co, path)
   local spinner = require("easy-dotnet.ui-modules.spinner").new()
   spinner:start_spinner "Building"
@@ -25,6 +26,9 @@ return {
     "rcarriga/nvim-dap-ui",
   },
   config = function()
+    if not profile.env.is_windows then
+      return
+    end
     require("easy-dotnet.netcoredbg").register_dap_variables_viewer() -- special variables viewer specific for .NET
 
     local dap, dapui = require "dap", require "dapui"
@@ -39,7 +43,20 @@ return {
       debug_dll = dll
       return dll
     end
+    dap.configurations.c = {
+      {
+        program = "${workspaceFolder}/.pio/build/esp32dev/firmware.elf",
+        cwd = "${workspaceFolder}",
 
+        MIMode = "gdb",
+        miDebuggerPath = "xtensa-esp32s3-elf-gdb",
+        miDebuggerServerAddress = "localhost:3333",
+
+        stopAtEntry = false,
+      },
+    }
+
+    dap.configurations.cpp = dap.configurations.c
     require("dapui").setup({
       layouts = {
         {

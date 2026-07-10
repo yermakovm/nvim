@@ -1,4 +1,6 @@
 vim.lsp.set_log_level("error")
+local profile = require("config.profile")
+
 vim.opt.number = true
 vim.opt.relativenumber = false
 vim.loader.enable()
@@ -23,14 +25,14 @@ vim.o.clipboard = 'unnamedplus'
 vim.o.cmdheight = 0
 vim.o.scrolloff = 10
 
-if vim.loop.os_uname().sysname ~= "Linux" then
-  vim.o.shell = 'powershell.exe'
-  vim.o.shellxquote = ''
-  vim.o.shellcmdflag = '-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command '
-  vim.o.shellquote = ''
-  vim.o.shellpipe = '| Out-File -Encoding UTF8 %s'
-  vim.o.shellredir = '| Out-File -Encoding UTF8 %s'
-  vim.opt.shellslash = false
+if profile.shell then
+  vim.o.shell = profile.shell.shell
+  vim.o.shellxquote = profile.shell.shellxquote
+  vim.o.shellcmdflag = profile.shell.shellcmdflag
+  vim.o.shellquote = profile.shell.shellquote
+  vim.o.shellpipe = profile.shell.shellpipe
+  vim.o.shellredir = profile.shell.shellredir
+  vim.opt.shellslash = profile.shell.shellslash
 end
 
 vim.diagnostic.config({

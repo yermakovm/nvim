@@ -43,3 +43,5 @@ require("autocmd")
 vim.schedule(function()
 	require "mappings"
 end)
+
+vim.lsp.enable({ 'lua_ls', 'ccls', 'vtsls', 'eslint', 'vue_ls', 'cssls', 'html' })

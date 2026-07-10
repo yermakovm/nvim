@@ -1,8 +1,5 @@
-local vue_language_server_path = vim.fn.stdpath('data') ..
-	"/mason/packages/eslint-lsp/node_modules/vscode-langservers-extracted"
-
-local eslint_config = {
-	location = vue_language_server_path,
+return {
+  cmd = { "vscode-eslint-language-server", "--stdio" },
+  filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact", "vue", "json", "jsonc" },
+  root_markers = { "package.json", ".eslintrc", ".eslintrc.js", ".eslintrc.json", ".git" },
 }
-
-vim.lsp.config('eslint', eslint_config)

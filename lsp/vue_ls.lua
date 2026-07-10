@@ -1,3 +1,5 @@
-local vue_ls_config = {}
-
-vim.lsp.config('vue_ls', vue_ls_config)
+return {
+  cmd = { "vue-language-server", "--stdio" },
+  filetypes = { "vue" },
+  root_markers = { "package.json", "vue.config.js", ".git" },
+}

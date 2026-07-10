@@ -1,3 +1,5 @@
+
+local profile = require("config.profile")
 return {
   'saghen/blink.cmp',
   -- optional: provides snippets for the snippet source
@@ -109,7 +111,7 @@ return {
       providers = {
         ["easy-dotnet"] = {
           name = "easy-dotnet",
-          enabled = true,
+          enabled = profile.env.is_windows,
           module = "easy-dotnet.completion.blink",
           score_offset = 10000,
           async = true,
