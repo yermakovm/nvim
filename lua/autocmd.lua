@@ -1,22 +1,5 @@
 local profile = require("config.profile")
-local env = require "config.env"
-
--- Kitty margin management
-if profile.ui.kitty_padding then
-  vim.api.nvim_create_autocmd("VimEnter", {
-    callback = function()
-      vim.defer_fn(function()
-        vim.cmd("silent !kitty @ set-spacing padding=0")
-      end, 100)
-    end,
-  })
-
-  vim.api.nvim_create_autocmd("VimLeave", {
-    callback = function()
-      vim.cmd("silent !kitty @ set-spacing padding=21.75")
-    end,
-  })
-end
+local env = require("config.env")
 
 vim.api.nvim_create_autocmd("VimEnter", {
   once = true,

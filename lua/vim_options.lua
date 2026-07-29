@@ -1,6 +1,8 @@
-vim.lsp.set_log_level("error")
+vim.lsp.log.set_level(vim.log.levels.ERROR)
+vim.lsp.inlay_hint.enable(true)
 local profile = require("config.profile")
 
+vim.opt.tabstop = 2
 vim.opt.number = true
 vim.opt.relativenumber = false
 vim.loader.enable()
@@ -25,14 +27,8 @@ vim.o.clipboard = 'unnamedplus'
 vim.o.cmdheight = 0
 vim.o.scrolloff = 10
 
-if profile.shell then
-  vim.o.shell = profile.shell.shell
-  vim.o.shellxquote = profile.shell.shellxquote
-  vim.o.shellcmdflag = profile.shell.shellcmdflag
-  vim.o.shellquote = profile.shell.shellquote
-  vim.o.shellpipe = profile.shell.shellpipe
-  vim.o.shellredir = profile.shell.shellredir
-  vim.opt.shellslash = profile.shell.shellslash
+for option, value in pairs(profile.shell or {}) do
+  vim.opt[option] = value
 end
 
 vim.diagnostic.config({

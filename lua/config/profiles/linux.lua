@@ -1,15 +1,9 @@
-	return function(env)
-		if env.has("ccls") then
-			return {
-				filetypes = {
-					ccls = true,
-				},
-			}
-		end
-	
-		return {
-			ui = {
-				kitty_padding = env.has("kitty"),
-			},
-		}
-	end
+return function(env)
+	return {
+		features = {},
+		lint = env.has("clang-tidy") and {
+			c = { "clangtidy" },
+			cpp = { "clangtidy" },
+		} or {},
+	}
+end

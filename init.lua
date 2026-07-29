@@ -44,4 +44,11 @@ vim.schedule(function()
 	require "mappings"
 end)
 
-vim.lsp.enable({ 'lua_ls', 'ccls', 'vtsls', 'eslint', 'vue_ls', 'cssls', 'html' })
+local servers = {}
+for name, enabled in pairs(require("config.profile").lsp) do
+	if enabled then
+		table.insert(servers, name)
+	end
+end
+table.sort(servers)
+vim.lsp.enable(servers)

@@ -107,21 +107,24 @@ return {
     -- Default list of enabled providers defined so that you can extend it
     -- elsewhere in your config, without redefining it, due to `opts_extend`
     sources = {
-      default = { 'lsp', 'easy-dotnet', 'path', 'snippets', 'buffer' },
-      providers = {
+      default = profile.features.dotnet
+        and { 'lsp', 'easy-dotnet', 'path', 'snippets', 'buffer' }
+        or  { 'lsp', 'path', 'snippets', 'buffer' },
+      providers = vim.tbl_deep_extend("keep", profile.features.dotnet and {
         ["easy-dotnet"] = {
           name = "easy-dotnet",
-          enabled = profile.env.is_windows,
+          enabled = true,
           module = "easy-dotnet.completion.blink",
           score_offset = 10000,
           async = true,
         },
+      } or {}, {
         snippets = {
           opts = {
             friendly_snippets = true,
           }
         }
-      },
+      }),
     },
 
     -- (Default) Rust fuzzy matcher for typo resistance and significantly better performance

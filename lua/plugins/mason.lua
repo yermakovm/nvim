@@ -3,6 +3,7 @@
 
 return {
 	"mason-org/mason.nvim",
+	lazy = false,
 	config = function()
 		local profile = require("config.profile")
 
@@ -11,21 +12,25 @@ return {
 				"github:mason-org/mason-registry",
 				"github:Crashdummyy/mason-registry",
 			},
-			ensure_installed = profile.mason.ensure_installed,
 		}
 
-		vim.api.nvim_create_autocmd("User", {
-			pattern = "MasonDone",
-			callback = function()
-				local ensure = profile.mason.ensure_installed
-				local registry = require("mason-registry")
-				for _, pkg_name in ipairs(ensure) do
-					local ok, pkg = pcall(registry.get_package, registry, pkg_name)
-					if ok and not pkg:is_installed() then
-						pkg:install()
+		local registry = require("mason-registry")
+		registry.refresh(function(ok, errors)
+			if not ok then
+				vim.notify(table.concat(errors or {}, "\n"), vim.log.levels.ERROR, { title = "Mason registry" })
+				return
+			end
+
+			for package_name, enabled in pairs(profile.mason) do
+				if enabled then
+					local found, package = pcall(registry.get_package, package_name)
+					if not found then
+						vim.notify(package, vim.log.levels.ERROR, { title = "Unknown Mason package" })
+					elseif not package:is_installed() then
+						package:install()
 					end
 				end
-			end,
-		})
+			end
+		end)
 	end,
 }

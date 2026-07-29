@@ -1,12 +1,13 @@
 return {
 	"mfussenegger/nvim-lint",
+	lazy = false,
 	enabled = function()
-		return require("config.env").is_linux
+		return next(require("config.profile").lint) ~= nil
 	end,
 	config = function()
 		local profile = require("config.profile")
 		local lint = require("lint")
-		local linters_by_ft = profile.lint.linters_by_ft
+		local linters_by_ft = profile.lint
 
 		lint.linters_by_ft = linters_by_ft
 

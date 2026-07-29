@@ -2,7 +2,7 @@ local profile = require("config.profile")
 
 return {
   "GustavEikaas/easy-dotnet.nvim",
-  enabled = profile.env.is_windows,
+  enabled = profile.features.dotnet,
   dependencies = { "nvim-lua/plenary.nvim", },
   config = function()
     require("easy-dotnet").setup({

@@ -27,3 +27,7 @@ map('n', '<leader>q', '<cmd>bdel<CR>', { desc = "Close current buffer" })
 
 vim.keymap.set('n', '[x', function() vim.diagnostic.goto_prev() end, opts)
 vim.keymap.set('n', ']x', function() vim.diagnostic.goto_next() end, opts)
+
+vim.keymap.set('n', '<leader>ih', function()
+  vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+end, { desc = 'Toggle Inlay Hints' })
